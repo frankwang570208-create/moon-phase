@@ -5,15 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>月相變化</title>
 <meta name="claude:search" content="國小四年級自然科的月相變化互動教學網站。學生拖動農曆日期，看3D太陽、地球、月亮模型裡月亮繞地球轉、地球自轉（標出台灣），同時看到從地球看到的月亮形狀；還有延伸的月食動畫，比較月相和月食的不同；也能看月亮東升西落、月相圖鑑，並做先預測再驗證的小挑戰。明亮的粉藍或綠白底色、大字、可朗讀，適合教室平板橫向使用。">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light;--z:1;--bg:#d9eeff;--bg2:#bfe1ff;--panel:#fff;--ink:#132f4c;--mute:#46607c;--pink:#ff4f8b;--pinkd:#d92f6e;--pinkl:#ffe3ee;--blue:#2b7cf6;--sun:#ffb000;--night:#1d2f6b;--line:#c3dcf3;--ok:#14915a;--no:#d6382f}
 :root[data-bg=green]{--bg:#e8f7e3;--bg2:#cdeec3;--line:#cde5c4}
 *{box-sizing:border-box;min-width:0}
 html{font-size:calc(19px * var(--z));-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;line-height:1.6;overflow-x:clip;transition:background .3s}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"PingFang TC","Heiti TC","Microsoft JhengHei","Noto Sans TC","Noto Sans CJK TC",sans-serif;line-height:1.6;overflow-x:clip;transition:background .3s}
 button,input,select{font:inherit;color:inherit}
 button{cursor:pointer;border:0;border-radius:14px;min-height:46px;padding:.35rem .9rem;background:var(--panel);box-shadow:0 2px 0 rgba(0,0,0,.12);font-weight:700}
 button:focus-visible,input:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
@@ -34,6 +31,9 @@ nav a[aria-current=page]{background:var(--pink);color:#fff}
 nav a i{font-style:normal;background:var(--bg);color:var(--ink);border-radius:50%;width:1.6em;height:1.6em;display:inline-grid;place-items:center;font-size:.8rem}
 main{max-width:1320px;margin:0 auto;padding:clamp(10px,2vw,22px)}
 section[hidden]{display:none}
+html[data-tab] #p-model{display:none}
+html[data-tab=sky] #p-sky[hidden],html[data-tab=atlas] #p-atlas[hidden],html[data-tab=quiz] #p-quiz[hidden],html[data-tab=think] #p-think[hidden]{display:block}
+html[data-tab=eclipse] #p-eclipse[hidden]{display:block}
 .card{background:var(--panel);border-radius:20px;padding:1rem 1.1rem;box-shadow:0 3px 0 rgba(20,60,110,.08)}
 h2{font-size:1.5rem;margin:.2rem 0 .7rem;line-height:1.25}
 h3{font-size:1.15rem;margin:0 0 .4rem}
@@ -192,6 +192,31 @@ details.more>button{margin:.4rem 0 .25rem}
   .fit .panel{height:100%;overflow-y:auto;overscroll-behavior:contain}
   footer{display:none}
 }
+/* v7 one-screen parts */
+.g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.3rem}
+.g4 button{padding:.2rem .1rem;font-size:.85rem}
+.ptitle{font-size:1.25rem;margin:0;color:var(--pinkd)}
+.pl{margin:0;font-size:.88rem;color:var(--mute)}
+.pv{white-space:nowrap;min-width:4.2em;text-align:right;font-size:.9rem}
+.panel .bgrid .chk{min-height:44px;justify-content:center;background:var(--bg)}
+.panel .skyinfo{grid-template-columns:1fr;gap:.35rem;margin:0}
+.panel .skyinfo div{background:var(--bg);font-size:.9rem;padding:.3rem .6rem}
+.evnote{font-size:.72rem;line-height:1.3;padding:.15rem .3rem}
+.subbar{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin-bottom:.6rem}
+.subbar .seg.sm button{min-height:44px;padding:.2rem 1rem}
+.sub[hidden]{display:none}
+@media (orientation:landscape) and (min-width:760px){
+  .fit .skybox{aspect-ratio:auto;height:100%;min-height:0}
+  .agrid{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+  .ac{padding:.55rem .65rem;gap:.2rem}
+  .ac canvas{aspect-ratio:2/1}
+  .ac .nm{font-size:1.25rem}
+  .ac p{font-size:.84rem;line-height:1.45;margin:0}
+  .ac .row button{min-height:40px}
+  .month{grid-template-columns:repeat(10,minmax(0,1fr))}
+  .month canvas{max-width:58px}
+  .tgrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+}
 /* turn-to-landscape reminder */
 .rot{display:none}
 @media (orientation:portrait) and (max-width:1100px){
@@ -205,6 +230,7 @@ details.more>button{margin:.4rem 0 .25rem}
 .rotc button{margin-top:.8rem;min-width:160px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
+<script>(function(){var d=document.documentElement;try{if(localStorage.getItem('moon-bg')==='green')d.setAttribute('data-bg','green');var z=parseFloat(localStorage.getItem('moon-z'));if(z)d.style.setProperty('--z',z);}catch(e){}try{if(sessionStorage.getItem('moon-rot'))d.classList.add('rotok');}catch(e){}var h=(location.hash||'').slice(1);if(/^(sky|atlas|quiz|eclipse|think)$/.test(h))d.setAttribute('data-tab',h);})();</script>
 </head>
 <body>
 <header>
@@ -223,6 +249,7 @@ details.more>button{margin:.4rem 0 .25rem}
   <a href="#eclipse"><i>5</i>月食（延伸）</a>
   <a href="#think"><i>6</i>想一想</a>
 </nav>
+<script>document.documentElement.style.setProperty('--top',(document.querySelector('header').offsetHeight+document.querySelector('nav').offsetHeight)+'px');</script>
 <main>
 
 <section id="p-model" class="fit">
@@ -266,7 +293,7 @@ details.more>button{margin:.4rem 0 .25rem}
         <button class="pk" id="play">暫停</button>
         <button class="pk" id="playDay">地球轉一天</button>
       </div>
-      <div class="ecase" role="group" aria-label="轉動速度"><b>速度（地球和月亮一起變快變慢，比例不變）</b><div class="bgrid"><button data-s="0.0416667">每秒 1 小時</button><button data-s="0.25" class="on">每秒 6 小時</button><button data-s="1">每秒 1 天</button><button data-s="3">每秒 3 天</button></div></div>
+      <div class="ecase spd" role="group" aria-label="轉動速度，每秒轉多久"><b>速度：每秒轉多久</b><div class="g4"><button data-s="0.0416667" aria-label="每秒 1 小時">1小時</button><button data-s="0.25" class="on" aria-label="每秒 6 小時">6小時</button><button data-s="1" aria-label="每秒 1 天">1天</button><button data-s="3" aria-label="每秒 3 天">3天</button></div></div>
       <div class="chks">
         <label class="chk"><input type="checkbox" id="tSpin" checked> 地球自轉</label>
         <label class="chk"><input type="checkbox" id="tGhost"> 八個月相</label>
@@ -274,7 +301,7 @@ details.more>button{margin:.4rem 0 .25rem}
         <button id="today">今天的月亮</button>
       </div>
       <button class="pk" id="backBtn" hidden>回到預測挑戰</button>
-      <details class="more" open>
+      <details class="more">
         <summary>這個月相的說明</summary>
         <div class="facts" id="mFacts"></div>
         <button class="pk" id="mSay"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg> 朗讀</button>
@@ -290,31 +317,36 @@ details.more>button{margin:.4rem 0 .25rem}
   </div>
 </section>
 
-<section id="p-sky" hidden>
-  <h2>月亮也會東升西落</h2>
-  <p class="lead">選一個農曆日期，再拉動時間，看看月亮在天空中的位置。</p>
-  <div class="skybox"><canvas id="cSky" aria-label="天空中的太陽和月亮"></canvas></div>
-  <div class="card ctl">
-    <div class="grow"><label for="sDay" style="font-weight:900;white-space:nowrap">農曆日期</label><input type="range" id="sDay" min="1" max="30" step="1" value="8"><b id="sDayT" style="white-space:nowrap">初八</b></div>
-    <div class="grow"><label for="sTime" style="font-weight:900;white-space:nowrap">時間</label><input type="range" class="time" id="sTime" min="0" max="24" step="0.25" value="18"><b id="sTimeT" style="white-space:nowrap">下午6點</b></div>
-    <button class="pk" id="sPlay">播放一天</button>
-    <label class="chk"><input type="checkbox" id="sTrail" checked> 顯示月亮走的路線</label>
+<section id="p-sky" class="fit" hidden>
+  <div class="lgrid">
+    <div class="skybox"><canvas id="cSky" aria-label="天空中的太陽和月亮"></canvas></div>
+    <aside class="panel">
+      <h2 class="ptitle">月亮也會東升西落</h2>
+      <p class="pl">選農曆日期，再拉動時間，看月亮在天空的位置。</p>
+      <div class="prow"><label for="sDay">日期</label><input type="range" id="sDay" min="1" max="30" step="1" value="8"><b id="sDayT" class="pv">初八</b></div>
+      <div class="prow"><label for="sTime">時間</label><input type="range" class="time" id="sTime" min="0" max="24" step="0.25" value="18"><b id="sTimeT" class="pv">下午6點</b></div>
+      <div class="bgrid">
+        <button class="pk" id="sPlay">播放一天</button>
+        <label class="chk"><input type="checkbox" id="sTrail" checked> 路線</label>
+      </div>
+      <div class="skyinfo">
+        <div><b>月亮現在在哪裡</b><span id="sMoon"></span></div>
+        <div><b>太陽</b><span id="sSun"></span></div>
+        <div><b>這一天的月亮</b><span id="sRise"></span></div>
+      </div>
+      <details class="more">
+        <summary>怎麼看這張圖</summary>
+        <p class="note">畫面是面向南方看：左邊是東方，右邊是西方。月亮畫得比真的大。升起和落下的時間是大約的，每天月亮大約比前一天晚 50 分鐘升起。觀察時可以伸直手臂，用拳頭量月亮的高度角，一個拳頭大約是 10 度。</p>
+      </details>
+    </aside>
   </div>
-  <div class="skyinfo">
-    <div><b>月亮現在在哪裡</b><span id="sMoon"></span></div>
-    <div><b>太陽</b><span id="sSun"></span></div>
-    <div><b>這一天的月亮</b><span id="sRise"></span></div>
-  </div>
-  <p class="note">畫面是面向南方看：左邊是東方，右邊是西方。月亮畫得比真的大。升起和落下的時間是大約的，每天月亮大約比前一天晚 50 分鐘升起。觀察時可以伸直手臂，用拳頭量月亮的高度角，一個拳頭大約是 10 度。</p>
 </section>
 
 <section id="p-atlas" hidden>
-  <h2>月相圖鑑</h2>
-  <p class="lead">月亮的樣子叫做「月相」。在台灣看，月亮的亮面會照這個順序變化。點「在模型看」可以回到 3D 模型。</p>
-  <div class="agrid" id="atlas"></div>
-  <h2 style="margin-top:1.2rem">一個月的月相（農曆初一到三十）</h2>
-  <div class="month" id="month"></div>
-  <p class="note">農曆日期和月相的對應是大約的，每個月可能差一天。農曆一個月有 29 天或 30 天。</p>
+  <div class="subbar"><div class="seg sm" role="group" aria-label="圖鑑內容"><button data-sub="a8" class="on">八個月相</button><button data-sub="a30">一個月 30 天</button></div><span class="mute" id="atlasTip">點「在模型看」可以回到 3D 模型。</span></div>
+  <div class="sub" id="sub-a8"><div class="agrid" id="atlas"></div></div>
+  <div class="sub" id="sub-a30" hidden><div class="month" id="month"></div>
+  <p class="note">農曆日期和月相的對應是大約的，每個月可能差一天。農曆一個月有 29 天或 30 天。點一天可以在模型看。</p></div>
 </section>
 
 <section id="p-quiz" hidden>
@@ -340,7 +372,7 @@ details.more>button{margin:.4rem 0 .25rem}
         <button class="pk" id="eSay">朗讀</button>
       </div>
       <div class="ecase" role="group" aria-label="這次滿月，月亮走哪裡"><b>這次滿月，月亮走哪裡？</b><div class="bgrid"><button data-ec="up">從上方經過</button><button data-ec="edge">擦過邊緣</button><button data-ec="mid" class="on">穿過中間</button><button data-ec="down">從下方經過</button></div></div>
-      <details class="more" open>
+      <details class="more">
         <summary>為什麼不是每次滿月都有月食？</summary>
         <p class="note">月亮繞地球的路線（軌道）有一點點斜，大約斜 5 度（圖裡畫得比較斜，方便看）。所以大部分的滿月，月亮會從地球影子的上方或下方經過，不會月食。只有太陽、地球、月亮剛好排成一直線的滿月，月亮才會走進地球的影子，發生月食。按「從上方經過」或「從下方經過」看看。</p>
       </details>
@@ -357,10 +389,9 @@ details.more>button{margin:.4rem 0 .25rem}
 </section>
 
 <section id="p-think" hidden>
-  <h2>重點整理</h2>
-  <div class="tgrid" id="keys"></div>
-  <h2 style="margin-top:1.2rem">想一想</h2>
-  <div class="tgrid" id="qs"></div>
+  <div class="subbar"><div class="seg sm" role="group" aria-label="想一想內容"><button data-sub="t1" class="on">重點整理</button><button data-sub="t2">想一想</button></div></div>
+  <div class="sub" id="sub-t1"><div class="tgrid" id="keys"></div></div>
+  <div class="sub" id="sub-t2" hidden><div class="tgrid" id="qs"></div></div>
 </section>
 </main>
 <footer>可以用兩指放大整個網頁，也可以按上方「A＋」把字變大。</footer>
@@ -1339,6 +1370,7 @@ const TABS = ['model','sky','atlas','quiz','eclipse','think'];
 function showTab(){
   const h = (location.hash || '').slice(1), tab = TABS.includes(h) ? h : 'model';
   state.tab = tab;
+  document.documentElement.removeAttribute('data-tab');
   TABS.forEach(t => { $('#p-' + t).hidden = t !== tab; });
   $$('#tabs a').forEach(a => a.setAttribute('aria-current', a.getAttribute('href') === '#' + tab ? 'page' : 'false'));
   if (tab !== 'sky') stopSky();
@@ -1391,6 +1423,16 @@ $('#zm3In').onclick = () => { if (gl){ gl.view.r *= 0.85; render3D(); } };
 $('#zm3Out').onclick = () => { if (gl){ gl.view.r *= 1.18; render3D(); } };
 $('#mSay').onclick = () => speak(infoSpeech());
 $('#sndTest').onclick = soundTest;
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-sub]'); if (!b) return;
+  const grp = b.parentElement;
+  grp.querySelectorAll('[data-sub]').forEach(x => { x.classList.toggle('on', x === b); const p = document.getElementById('sub-' + x.dataset.sub); if (p) p.hidden = x !== b; });
+  if (b.dataset.sub === 'a8' || b.dataset.sub === 'a30') drawAtlas();
+});
+document.querySelectorAll('details.more').forEach(dt => dt.addEventListener('toggle', () => {
+  if (!dt.open) return;
+  dt.parentElement.querySelectorAll(':scope > details.more').forEach(o => { if (o !== dt) o.open = false; });
+}));
 $('#backBtn').onclick = () => { state.fromQuiz = false; location.hash = 'quiz'; };
 
 $('#sDay').addEventListener('input', e => { setDay(+e.target.value + frac()); drawSky(); });
